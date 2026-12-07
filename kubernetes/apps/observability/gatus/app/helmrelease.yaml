@@ -91,7 +91,7 @@ spec:
           - "{{ .Release.Name }}.${CLUSTER_DOMAIN}"
           - status.${CLUSTER_DOMAIN}
         parentRefs:
-          - name: external
+          - name: internal
             namespace: kube-system
             sectionName: https
     rbac:
