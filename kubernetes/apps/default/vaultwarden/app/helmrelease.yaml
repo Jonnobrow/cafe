@@ -70,23 +70,6 @@ spec:
           - backendRefs:
               - identifier: app
                 port: http
-      admin:
-        annotations:
-          gatus.home-operations.com/enabled: "false"
-        hostnames:
-          - "bitwarden.${CLUSTER_DOMAIN}"
-        parentRefs:
-          - name: internal
-            namespace: kube-system
-            sectionName: https
-        rules:
-          - backendRefs:
-              - identifier: app
-                port: http
-            matches:
-              - path:
-                  type: PathPrefix
-                  value: /admin
     persistence:
       data:
         existingClaim: "{{ .Release.Name }}"

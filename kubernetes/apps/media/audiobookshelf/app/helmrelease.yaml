@@ -90,18 +90,6 @@ spec:
           - backendRefs:
               - identifier: app
                 port: *port
-      internal:
-        parentRefs:
-          - name: internal
-            namespace: kube-system
-            sectionName: https
-        hostnames:
-          - *host
-        rules:
-          - backendRefs:
-              - identifier: app
-                port: *port
-
     service:
       app:
         controller: audiobookshelf
