@@ -5,7 +5,7 @@ kind: Gateway
 metadata:
   name: external
   annotations:
-    external-dns.alpha.kubernetes.io/target: "external.${CLUSTER_DOMAIN}"
+    external-dns.kubernetes.io/target: "external.${CLUSTER_DOMAIN}"
     gatus.home-operations.com/endpoint: |-
       client:
         dns-resolver: tcp://1.1.1.1:53
@@ -17,7 +17,7 @@ spec:
       value: "${GATEWAY_EXTERNAL_IPV4}"
   infrastructure:
     annotations:
-      external-dns.alpha.kubernetes.io/hostname: "external.${CLUSTER_DOMAIN}"
+      external-dns.kubernetes.io/hostname: "external.${CLUSTER_DOMAIN}"
   listeners:
     - name: http
       protocol: HTTP
